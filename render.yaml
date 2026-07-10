@@ -1,0 +1,12 @@
+# Render Blueprint — deploys Imposter as a single free web service.
+# Render reads this automatically when you create a "Blueprint" from the repo.
+services:
+  - type: web
+    name: imposter
+    runtime: node
+    plan: free
+    buildCommand: npm install && npm run build
+    startCommand: npm start
+    envVars:
+      - key: NODE_ENV
+        value: production
