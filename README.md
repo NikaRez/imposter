@@ -43,16 +43,32 @@ NODE_ENV=production npm start  # serves everything on :3001
 
 Then open http://localhost:3001.
 
-## Deploy (single service)
+## Deploy free on Render (no credit card)
 
-The server serves the built client, so any Node host works. Generic recipe:
+GitHub Pages will **not** work — it only serves static files and can't run the
+Socket.IO server. Use a host that runs Node with WebSockets. Render's free tier
+is the easiest:
+
+1. Push this repo to GitHub.
+2. On [render.com](https://render.com), sign up (log in with GitHub).
+3. **New + → Blueprint**, pick this repo. Render reads `render.yaml` and creates
+   a free web service. Click **Apply**.
+4. Wait ~2–3 min for the build. You get a public URL like
+   `https://imposter-xxxx.onrender.com` — share it with friends.
+
+Note: the free tier sleeps after ~15 min of inactivity, so the first visit after
+idle takes ~50 s to wake up. After that it's instant.
+
+### Any other Node host
+
+The server serves the built client, so any Node host works:
 
 - **Build command:** `npm install && npm run build`
 - **Start command:** `NODE_ENV=production npm start`
 - **Env:** set `NODE_ENV=production`; the host's `PORT` is read automatically.
 
-Make sure the host supports **WebSockets** (Railway, Render, Fly.io, and most
-VPS setups do). That's required for real-time play.
+Make sure the host supports **WebSockets** (Render, Fly.io, Koyeb, and most VPS
+setups do). That's required for real-time play.
 
 ## Add more words
 
